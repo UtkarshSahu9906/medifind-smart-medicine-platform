@@ -1,27 +1,24 @@
 # MediFind – Smart Medicine Finder & Delivery Optimization Platform
 
-MediFind is a full-stack platform that helps customers find multiple medicines across nearby pharmacies.
+MediFind is a full-stack application that helps customers find multiple medicines across nearby pharmacies.
 
-A customer can search for several medicines at once. The system checks pharmacy inventories, compares stock availability and prices, calculates distance, and recommends the most suitable pharmacy or combination of pharmacies.
+Customers can search for several medicines in one request. The system checks pharmacy inventories, compares stock availability and prices, and recommends the best pharmacy or combination of pharmacies.
 
-The platform also includes simulated delivery assignment, route optimization, and dynamic delivery pricing.
+It also includes simulated delivery assignment, route optimization and dynamic delivery pricing.
 
-> **Project status:** Under development. Features described in this README represent the planned project scope and should not be considered completed until implemented and tested.
+> Project status: Under development.
 
----
+## 1. Main Features
 
-## 1. Main Objectives
-
-- Search for multiple medicines in a single request.
-- Compare medicine availability across different pharmacies.
+- Search for multiple medicines in one request.
+- Compare medicine availability across pharmacies.
 - Find the best single pharmacy for a medicine list.
-- Find an efficient combination of pharmacies when one pharmacy cannot fulfil the entire request.
-- Consider medicine quantities, stock availability, price, distance, and estimated travel time.
-- Simulate delivery assignment using predefined delivery personnel.
-- Calculate delivery charges using distance, travel time, and pickup locations.
-- Provide separate dashboards for customers, pharmacies, and administrators.
-
----
+- Find the best combination of pharmacies when one pharmacy cannot fulfil the complete request.
+- Consider stock quantities, prices, distance and estimated travel time.
+- Manage pharmacy inventory.
+- Simulate delivery personnel and delivery assignments.
+- Calculate delivery charges.
+- Role-based dashboards for customers, pharmacies and administrators.
 
 ## 2. Technology Stack
 
@@ -35,7 +32,6 @@ The platform also includes simulated delivery assignment, route optimization, an
 - MySQL 8
 - Redis
 - Maven
-- Swagger / OpenAPI
 
 ### Frontend
 - React.js
@@ -44,68 +40,55 @@ The platform also includes simulated delivery assignment, route optimization, an
 - React Router
 - Axios
 
-### Algorithms and Maps
+### Maps and Algorithms
 - Greedy Set Cover Approximation
 - Pharmacy Matching Algorithm
 - Delivery Assignment Algorithm
-- Route Optimization
 - OpenStreetMap
 - Leaflet
-- OSRM Routing API
+- OSRM
 
-### DevOps and Testing
-- Docker
-- Docker Compose
+### Testing and DevOps
 - JUnit 5
 - Mockito
+- Swagger / OpenAPI
+- Docker
+- Docker Compose
 - Git and GitHub
 
-### Deployment Plan
-- Frontend: Netlify
-- Backend: Render or another suitable hosting provider
-- Database: Cloud-hosted MySQL
-- Cache: Cloud-hosted Redis
-
----
-
-## 3. Main Modules
+## 3. Application Modules
 
 ### Customer Module
-- Register and log in.
-- Search for multiple medicines.
-- Enter required medicine quantities.
-- View matching pharmacies.
-- Compare pharmacy prices and availability.
-- View estimated distance and travel time.
-- Review order details.
+- Customer registration and login.
+- Search multiple medicines.
+- Enter medicine quantities.
+- Compare pharmacy availability and prices.
+- View distance and estimated travel time.
+- Place orders.
 - View order history.
 
 ### Pharmacy Module
 - Pharmacy registration.
-- Pharmacy profile management.
+- Manage pharmacy profile.
 - Add and update medicines.
-- Manage inventory and stock quantities.
+- Manage inventory and stock.
 - Set medicine prices.
 - View incoming orders.
-- Update order preparation status.
 
 ### Admin Module
-- Manage customers and pharmacy accounts.
+- Manage users and pharmacies.
 - Verify pharmacy registrations.
-- Monitor pharmacy inventory.
-- Monitor customer orders.
+- Monitor inventory and orders.
 - Manage simulated delivery personnel.
 - Generate delivery assignments.
-- Configure delivery pricing rules.
-- Monitor delivery status and route plans.
-
----
+- Configure delivery pricing.
+- Monitor delivery status.
 
 ## 4. Smart Medicine Search
 
-The main feature of MediFind is its multi-medicine search system.
+The main feature is the multi-medicine search system.
 
-For example, a customer requests:
+Example customer request:
 
 | Medicine | Required Quantity |
 |---|---:|
@@ -114,41 +97,36 @@ For example, a customer requests:
 | Medicine C | 3 |
 | Medicine D | 1 |
 
-The system checks registered pharmacy inventories and evaluates which pharmacies can fulfil the request.
+The application checks multiple pharmacy inventories.
 
-### Search Results
+### Best Single Pharmacy
 
-The system provides two types of recommendations:
+The system identifies the pharmacy that can fulfil the largest portion of the requested medicines.
 
-**A. Best Single Pharmacy**
-
-Find the pharmacy that can fulfil the largest portion of the requested medicines while considering:
+Factors:
 - Required quantities.
 - Available stock.
-- Distance from the customer.
+- Distance.
 - Estimated travel time.
 - Medicine prices.
 
-**B. Best Pharmacy Combination**
+### Best Pharmacy Combination
 
-If one pharmacy cannot fulfil the complete request, the system finds a combination of pharmacies that can cover the requested medicines.
+If one pharmacy cannot fulfil the complete request, the system finds a suitable combination of pharmacies.
 
-The initial implementation will use a Greedy Set Cover-based approximation to select pharmacies efficiently.
+The initial implementation will use a Greedy Set Cover-based approximation. It will consider actual stock quantities rather than just medicine presence.
 
-The algorithm will consider stock quantities, not just whether a medicine exists in inventory.
+## 5. Delivery Simulation
 
----
+The application will use dummy delivery personnel instead of real delivery workers.
 
-## 5. Delivery Assignment Simulation
-
-MediFind will use simulated delivery personnel. It will not require real delivery workers, live GPS tracking, or WebSocket connections.
+There will be no live GPS tracking or real-time delivery tracking.
 
 Each simulated delivery person will have:
-- Name and basic profile.
+- Name.
 - Predefined location.
 - Availability status.
 - Maximum delivery capacity.
-- Current assignment status.
 
 ### Delivery Status
 
@@ -160,118 +138,105 @@ Each simulated delivery person will have:
 - DELIVERED
 - OFFLINE
 
-An administrator can trigger status changes through the dashboard.
+Administrators can simulate status changes through the dashboard.
 
-### Assignment Logic
+### Delivery Assignment
 
-The Java backend will evaluate:
+The backend will consider:
 - Delivery person availability.
 - Delivery person location.
 - Pharmacy pickup locations.
-- Customer delivery location.
-- Estimated travel distance and time.
+- Customer location.
+- Estimated travel time.
 - Delivery capacity.
 
-The system can assign multiple delivery personnel when the selected pharmacies are too far apart or one delivery person cannot handle the complete delivery efficiently.
-
----
+Multiple delivery personnel can be assigned when the selected pharmacies are far apart or one person cannot handle the complete delivery efficiently.
 
 ## 6. Route Optimization
 
-MediFind will use road-network information instead of relying only on straight-line geographical distance.
+The application will use road-network information rather than relying only on straight-line distance.
 
 Planned tools:
 
-- **OpenStreetMap:** Map data.
-- **Leaflet:** Map display in React.
-- **OSRM:** Road distance, estimated travel time, and route information.
+- OpenStreetMap for map data.
+- Leaflet for map display.
+- OSRM for road distance, travel time and routes.
 
-The Java backend will make the assignment decisions. OSRM will provide routing information to support those decisions.
+The Java backend will make delivery assignment decisions. OSRM will provide routing information.
 
-The initial version will use a simple route optimization heuristic. More advanced optimization can be added later.
-
----
+The initial implementation will use a simple route optimization algorithm.
 
 ## 7. Dynamic Delivery Pricing
 
-The pricing module will calculate delivery charges using configurable rules.
+Delivery charges will be calculated using configurable rules.
 
-Possible factors include:
+Possible factors:
 - Base delivery charge.
 - Total road distance.
-- Estimated delivery time.
+- Estimated travel time.
 - Number of pharmacy pickups.
-- Number of delivery personnel required.
+- Number of delivery personnel.
 - Optional peak-time surcharge.
 
-The system will keep customer delivery charges separate from estimated operational delivery costs.
+Customer delivery charges and estimated operational costs will be tracked separately.
 
----
+## 8. Database Design
 
-## 8. Database Architecture
+MySQL will be the primary database.
 
-MySQL will be the primary database and source of truth.
+Planned tables:
 
-Planned database tables include:
-
-| Table | Purpose |
+| Table | Responsibility |
 |---|---|
-| users | Customer, pharmacy, and admin accounts |
-| pharmacies | Pharmacy details and locations |
+| users | Customer and admin accounts |
+| pharmacies | Pharmacy details |
 | medicines | Medicine catalogue |
-| pharmacy_inventory | Pharmacy-specific stock and prices |
-| search_requests | Customer medicine search requests |
-| search_request_items | Medicines and quantities in a search |
+| pharmacy_inventory | Pharmacy stock and prices |
+| search_requests | Customer search requests |
+| search_request_items | Requested medicines and quantities |
 | search_results | Pharmacy matching results |
 | orders | Customer orders |
-| order_items | Medicines included in orders |
+| order_items | Medicines in orders |
 | delivery_persons | Simulated delivery personnel |
 | deliveries | Delivery assignments |
-| delivery_stops | Pharmacy pickup and customer stops |
+| delivery_stops | Pharmacy and customer stops |
 | delivery_status_history | Delivery status history |
-| pricing_rules | Configurable delivery pricing |
+| pricing_rules | Delivery pricing configuration |
 
-The final schema will be refined during database design.
-
----
+The final database schema will be refined during implementation.
 
 ## 9. Redis Caching
 
-Redis will be used to improve performance for frequently requested data.
+Redis will improve performance for frequently accessed data.
 
-Planned caching areas:
+Planned caching:
 - Common medicine searches.
-- Medicine catalogue information.
+- Medicine catalogue.
 - Frequently accessed pharmacy information.
 
-MySQL remains the source of truth. Inventory updates must invalidate or refresh related cached data to avoid displaying outdated stock.
-
----
+MySQL remains the primary source of truth. Inventory updates must invalidate or refresh related cached data.
 
 ## 10. Security
-
-Planned security features:
 
 - JWT-based authentication.
 - Access and refresh tokens.
 - BCrypt password hashing.
 - Role-based authorization.
-- Separate permissions for customers, pharmacies, and administrators.
 - Input validation.
 - Centralized exception handling.
 - Secure API configuration.
 
-Prescription-only medicines will require appropriate prescription verification before an order can be accepted. The project will not provide a way to bypass prescription requirements.
+Prescription-only medicines will require appropriate prescription verification before an order can be accepted.
 
----
+## 11. Architecture
 
-## 11. Project Architecture
+MediFind will follow a **Modular Monolith Architecture**.
 
-MediFind will follow a **Modular Monolith** architecture.
+The backend will be one Spring Boot application divided into independent business modules.
 
-The backend will be one Spring Boot application with separate business modules. The React frontend will be maintained as a separate application in the same GitHub repository.
+The frontend will be a separate React application.
 
-Planned backend modules:
+Planned backend package structure:
 
 ```text
 com.medifind
@@ -294,116 +259,76 @@ com.medifind
     └── exception
 ```
 
----
-
 ## 12. Repository Structure
-
-The project will use a single GitHub repository.
 
 ```text
 medifind/
 │
 ├── backend/
-│   ├── src/
-│   ├── pom.xml
-│   └── Dockerfile
-│
 ├── frontend/
-│   ├── src/
-│   ├── package.json
-│   └── Dockerfile
-│
 ├── docker-compose.yml
 ├── .gitignore
 └── README.md
 ```
 
----
+Both applications will be maintained in one GitHub repository.
 
-## 13. Deployment Architecture
+## 13. Deployment Plan
 
-The frontend and backend will be deployed separately while remaining in the same GitHub repository.
-
-### Frontend – Netlify
-- Connect the GitHub repository.
-- Set the base directory to `frontend`.
+### Frontend
+- Hosting: Netlify.
 - Build command: `npm run build`.
 - Publish directory: `dist`.
 
-### Backend – Render
-- Connect the same GitHub repository.
-- Set the root directory to `backend`.
-- Build the Spring Boot application.
-- Configure the service to run the generated JAR file.
+### Backend
+- Hosting: Render or another suitable provider.
+- Build using Maven.
+- Run the generated Spring Boot JAR.
 
 ### Database and Cache
-- Use cloud-hosted MySQL and Redis.
-- Store credentials and connection details in environment variables.
-- Never commit passwords, tokens, or production secrets to GitHub.
+- Cloud-hosted MySQL.
+- Cloud-hosted Redis.
+- Credentials stored in environment variables.
 
 ### Local Development
-Docker Compose will be used to run the backend dependencies and local development environment.
-
----
+Docker Compose will be used to manage the local development environment.
 
 ## 14. Development Roadmap
 
-| Phase | Work |
-|---|---|
-| 1 | Project setup and documentation |
-| 2 | Spring Boot setup and MySQL configuration |
-| 3 | Database design and entity relationships |
-| 4 | JWT authentication and authorization |
-| 5 | Pharmacy management |
-| 6 | Medicine catalogue |
-| 7 | Pharmacy inventory |
-| 8 | Multi-medicine search APIs |
-| 9 | Pharmacy matching algorithm |
-| 10 | Order management |
-| 11 | Simulated delivery personnel |
-| 12 | Delivery assignment algorithm |
-| 13 | OSRM-based route optimization |
-| 14 | Dynamic delivery pricing |
-| 15 | Redis caching |
-| 16 | React frontend |
-| 17 | Docker and Docker Compose |
-| 18 | Testing and optimization |
-| 19 | Cloud deployment |
-
----
+1. Project documentation and GitHub setup.
+2. Spring Boot project setup.
+3. MySQL configuration.
+4. Database design and entities.
+5. Authentication and authorization.
+6. User and pharmacy management.
+7. Medicine catalogue.
+8. Pharmacy inventory.
+9. Multi-medicine search APIs.
+10. Pharmacy matching algorithm.
+11. Order management.
+12. Simulated delivery personnel.
+13. Delivery assignment algorithm.
+14. Route optimization and pricing.
+15. Redis caching.
+16. React frontend.
+17. Docker configuration.
+18. Testing and deployment.
 
 ## 15. Project Scope
 
-This is an educational and portfolio project.
+MediFind is an educational and portfolio project.
 
-The initial version will use sample pharmacy data, simulated delivery personnel, and test orders. It will not connect to real pharmacy inventory systems or process real medicine deliveries.
+The initial version will use sample pharmacy data, simulated delivery personnel and test orders.
 
-The goal is to demonstrate backend engineering, database design, algorithm development, API security, caching, frontend integration, testing, and deployment.
+It will not connect to real pharmacy inventory systems or process real medicine deliveries.
 
----
+The goal is to demonstrate practical backend development, database design, algorithm implementation, security, caching, testing and deployment.
 
 ## 16. Future Improvements
 
-- More advanced pharmacy selection algorithms.
+- Advanced pharmacy matching algorithms.
 - Improved multi-stop route optimization.
-- Better inventory availability predictions.
-- Search performance optimization.
-- Advanced analytics for pharmacy administrators.
-- More detailed delivery simulation.
-
----
-
-## 17. Learning Goals
-
-Through MediFind, the project aims to demonstrate practical experience with:
-
-- Java and Spring Boot backend development.
-- REST API design.
-- Spring Security and JWT.
-- MySQL database design and JPA relationships.
-- Redis caching.
-- Algorithm design and optimization.
-- React frontend development.
-- Docker-based development.
-- Automated testing.
-- Cloud deployment.
+- Inventory availability predictions.
+- Performance improvements.
+- Pharmacy analytics.
+- Advanced delivery simulation.
