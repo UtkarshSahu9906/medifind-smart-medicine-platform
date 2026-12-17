@@ -1,5 +1,6 @@
 package com.medifind.auth;
 
+import com.medifind.common.exception.EmailAlreadyRegisteredException;
 import com.medifind.user.Role;
 import com.medifind.user.User;
 import com.medifind.user.UserRepository;
@@ -24,9 +25,7 @@ public class AuthService {
     public void register(RegisterRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException(
-                    "Email is already registered"
-            );
+            throw new EmailAlreadyRegisteredException("Email is already registered");
         }
 
         User user = new User();
