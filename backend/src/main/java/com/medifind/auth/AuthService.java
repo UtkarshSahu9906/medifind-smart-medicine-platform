@@ -23,9 +23,19 @@ public class AuthService {
     }
 
     public void register(RegisterRequest request) {
+        registerUser(request, Role.CUSTOMER);
+    }
+
+    public void registerPharmacyOwner(RegisterRequest request) {
+        registerUser(request, Role.PHARMACY_OWNER);
+    }
+
+    private void registerUser(RegisterRequest request, Role role) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new EmailAlreadyRegisteredException("Email is already registered");
+            throw new EmailAlreadyRegisteredException(
+                    "Email is already registered"
+            );
         }
 
         User user = new User();
@@ -36,10 +46,11 @@ public class AuthService {
                 passwordEncoder.encode(request.getPassword())
         );
         user.setPhone(request.getPhone());
-        user.setRole(Role.CUSTOMER);
+        user.setRole(role);
 
         userRepository.save(user);
     }
+
     public User authenticate(LoginRequest request) {
 
         User user = userRepository.findByEmail(request.getEmail())

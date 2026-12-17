@@ -35,6 +35,16 @@ public class AuthController {
         return "Registration successful";
     }
 
+    @PostMapping("/register/pharmacy-owner")
+    @ResponseStatus(HttpStatus.CREATED)
+    public String registerPharmacyOwner(
+            @Valid @RequestBody RegisterRequest request) {
+
+        authService.registerPharmacyOwner(request);
+
+        return "Pharmacy owner registration successful";
+    }
+
     @PostMapping("/login")
     public AuthResponse login(
             @Valid @RequestBody LoginRequest request) {
