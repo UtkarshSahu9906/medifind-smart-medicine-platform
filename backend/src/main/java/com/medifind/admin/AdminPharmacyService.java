@@ -73,4 +73,35 @@ public class AdminPharmacyService {
                 savedPharmacy.getCreatedAt()
         );
     }
+    @Transactional
+    public PharmacyResponse rejectPharmacy(Long pharmacyId) {
+
+        Pharmacy pharmacy = pharmacyRepository.findById(pharmacyId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Pharmacy not found"));
+
+        if (pharmacy.getStatus() != PharmacyStatus.PENDING) {
+            throw new IllegalArgumentException(
+                    "Only pending pharmacies can be rejected");
+        }
+
+        pharmacy.setStatus(PharmacyStatus.REJECTED);
+
+        Pharmacy savedPharmacy = pharmacyRepository.save(pharmacy);
+
+        return new PharmacyResponse(
+                savedPharmacy.getId(),
+                savedPharmacy.getPharmacyName(),
+                savedPharmacy.getAddress(),
+                savedPharmacy.getCity(),
+                savedPharmacy.getState(),
+                savedPharmacy.getPostalCode(),
+                savedPharmacy.getLatitude(),
+                savedPharmacy.getLongitude(),
+                savedPharmacy.getPhone(),
+                savedPharmacy.getOwner().getId(),
+                savedPharmacy.getStatus(),
+                savedPharmacy.getCreatedAt()
+        );
+    }
 }

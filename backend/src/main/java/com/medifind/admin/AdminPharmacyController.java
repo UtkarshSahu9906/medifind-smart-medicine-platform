@@ -30,4 +30,9 @@ public class AdminPharmacyController {
 
         return adminPharmacyService.verifyPharmacy(pharmacyId);
     }
+    @PatchMapping("/{pharmacyId}/reject")
+    public PharmacyResponse rejectPharmacy(
+            @PathVariable Long pharmacyId) {
+        return adminPharmacyService.rejectPharmacy(pharmacyId);
+    }
 }
