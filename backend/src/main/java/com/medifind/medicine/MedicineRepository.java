@@ -14,4 +14,12 @@ public interface MedicineRepository extends JpaRepository<Medicine, Long> {
             String strength,
             String dosageForm
     );
+
+    List<Medicine> findAllByOrderByNameAsc();
+    boolean existsByNameIgnoreCaseAndStrengthIgnoreCaseAndDosageFormIgnoreCaseAndIdNot(
+            String name,
+            String strength,
+            String dosageForm,
+            Long id
+    );
 }
