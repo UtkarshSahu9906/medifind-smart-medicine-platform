@@ -21,5 +21,11 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
             Long pharmacyId,
             Long medicineId
     );
-}
 
+    List<Inventory> findByPharmacyOwnerId(Long ownerId);
+
+    Optional<Inventory> findByIdAndPharmacyOwnerId(
+            Long inventoryId,
+            Long ownerId
+    );
+}

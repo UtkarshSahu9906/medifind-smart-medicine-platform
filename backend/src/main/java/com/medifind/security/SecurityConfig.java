@@ -37,6 +37,7 @@ public class SecurityConfig {
                                 .requestMatchers("/actuator/health").permitAll()
                                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                                 .requestMatchers(HttpMethod.POST, "/api/pharmacies").hasRole("PHARMACY_OWNER")
+                                .requestMatchers("/api/inventory/**").hasRole("PHARMACY_OWNER")
                                 .anyRequest().authenticated()
                 )
 
