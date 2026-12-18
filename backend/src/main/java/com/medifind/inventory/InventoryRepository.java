@@ -3,6 +3,8 @@ package com.medifind.inventory;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface InventoryRepository extends JpaRepository<Inventory, Long> {
 
@@ -27,5 +29,22 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
     Optional<Inventory> findByIdAndPharmacyOwnerId(
             Long inventoryId,
             Long ownerId
+    );
+    @Query("""
+    SELECT i FROM Inventory i
+    JOIN i.medicine m
+    JOIN i.pharmacy p
+    WHERE (
+        LOWER(m.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        OR LOWER(m.genericName) LIKE LOWER(CONCAT('%', :keyword, '%'))
+    )
+    AND m.active = true
+    AND i.active = true
+    AND i.availableQuantity > 0
+    AND p.status = com.medifind.pharmacy.PharmacyStatus.VERIFIED
+    ORDER BY m.name ASC, i.price ASC
+""")
+    List<Inventory> searchAvailableMedicines(
+            @Param("keyword") String keyword
     );
 }
