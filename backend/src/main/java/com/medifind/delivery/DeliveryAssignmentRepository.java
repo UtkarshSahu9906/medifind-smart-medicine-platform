@@ -1,3 +1,4 @@
+
 package com.medifind.delivery;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,4 +12,6 @@ public interface DeliveryAssignmentRepository
     List<DeliveryAssignment> findByOrderPharmacyId(Long orderPharmacyId);
 
     List<DeliveryAssignment> findByStatus(DeliveryStatus status);
+
+    boolean existsByOrderPharmacyId(Long orderPharmacyId);
 }
