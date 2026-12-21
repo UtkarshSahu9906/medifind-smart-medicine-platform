@@ -47,4 +47,16 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
     List<Inventory> searchAvailableMedicines(
             @Param("keyword") String keyword
     );
+
+    @Query("""
+    SELECT i FROM Inventory i
+    JOIN FETCH i.medicine m
+    JOIN FETCH i.pharmacy p
+    WHERE m.active = true
+    AND i.active = true
+    AND i.availableQuantity > 0
+    AND p.status = com.medifind.pharmacy.PharmacyStatus.VERIFIED
+    ORDER BY p.id ASC
+""")
+    List<Inventory> findAllEligibleInventory();
 }
