@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
 
 public interface InventoryRepository extends JpaRepository<Inventory, Long> {
 
@@ -59,4 +61,16 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
     ORDER BY p.id ASC
 """)
     List<Inventory> findAllEligibleInventory();
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+    SELECT i FROM Inventory i
+    JOIN FETCH i.medicine m
+    JOIN FETCH i.pharmacy p
+    WHERE i.id IN :inventoryIds
+    ORDER BY i.id ASC
+""")
+    List<Inventory> findAllByIdInForUpdate(
+            @Param("inventoryIds") List<Long> inventoryIds
+    );
 }

@@ -32,13 +32,15 @@ public class SecurityConfig {
 
 
 
-                        .authorizeHttpRequests(auth -> auth
-                                .requestMatchers("/api/auth/**").permitAll()
-                                .requestMatchers("/actuator/health").permitAll()
-                                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.POST, "/api/pharmacies").hasRole("PHARMACY_OWNER")
-                                .requestMatchers("/api/inventory/**").hasRole("PHARMACY_OWNER")
-                                .anyRequest().authenticated()
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/pharmacies").hasRole("PHARMACY_OWNER")
+                        .requestMatchers("/api/inventory/**").hasRole("PHARMACY_OWNER")
+                        .requestMatchers("/api/orders/**").hasRole("CUSTOMER")
+                        .anyRequest().authenticated()
+
                 )
 
                 .addFilterBefore(
