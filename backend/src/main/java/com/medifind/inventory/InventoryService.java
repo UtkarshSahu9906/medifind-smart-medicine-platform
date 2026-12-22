@@ -12,6 +12,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.medifind.user.Role;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 
 @Service
 @RequiredArgsConstructor
@@ -22,7 +24,10 @@ public class InventoryService {
     private final MedicineRepository medicineRepository;
     private final UserRepository userRepository;
 
-    @Transactional
+    @CacheEvict(
+            cacheNames = {"medicineSearch", "myInventory"},
+            allEntries = true
+    )    @Transactional
     public InventoryResponse addInventory(InventoryRequest request) {
 
         User owner = getAuthenticatedOwner();
@@ -112,7 +117,10 @@ public class InventoryService {
                 inventory.getUpdatedAt()
         );
     }
-
+    @Cacheable(
+            value = "myInventory",
+            key = "T(org.springframework.security.core.context.SecurityContextHolder).getContext().getAuthentication().getName()"
+    )
     @Transactional(readOnly = true)
     public java.util.List<InventoryResponse> getMyInventory() {
 
@@ -123,7 +131,10 @@ public class InventoryService {
                 .map(this::mapToResponse)
                 .toList();
     }
-    @Transactional
+    @CacheEvict(
+            cacheNames = {"medicineSearch", "myInventory"},
+            allEntries = true
+    )    @Transactional
     public InventoryResponse updateInventory(
             Long inventoryId,
             InventoryRequest request
@@ -170,7 +181,10 @@ public class InventoryService {
 
         return mapToResponse(updatedInventory);
     }
-    @Transactional
+    @CacheEvict(
+            cacheNames = {"medicineSearch", "myInventory"},
+            allEntries = true
+    )    @Transactional
     public InventoryResponse updateInventoryStatus(
             Long inventoryId,
             boolean active

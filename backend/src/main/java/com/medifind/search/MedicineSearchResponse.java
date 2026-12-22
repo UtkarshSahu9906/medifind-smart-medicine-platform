@@ -2,7 +2,8 @@ package com.medifind.search;
 
 import java.math.BigDecimal;
 
-public class MedicineSearchResponse {
+public class MedicineSearchResponse implements java.io.Serializable {
+
 
     private Long medicineId;
     private String medicineName;

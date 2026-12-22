@@ -3,6 +3,7 @@ package com.medifind.search;
 import com.medifind.inventory.Inventory;
 import com.medifind.inventory.InventoryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +15,7 @@ public class MedicineSearchService {
 
     private final InventoryRepository inventoryRepository;
 
+    @Cacheable(value = "medicineSearch", key = "#keyword.trim().toLowerCase()")
     @Transactional(readOnly = true)
     public List<MedicineSearchResponse> searchMedicines(String keyword) {
 

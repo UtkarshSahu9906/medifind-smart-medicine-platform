@@ -3,8 +3,7 @@ package com.medifind.inventory;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-public class InventoryResponse {
-
+public class InventoryResponse implements java.io.Serializable {
     private Long id;
     private Long pharmacyId;
     private String pharmacyName;
