@@ -1,15 +1,8 @@
 package com.medifind.order;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
-
+import jakarta.validation.constraints.*;
 import java.util.List;
-import jakarta.validation.constraints.DecimalMax;
-import jakarta.validation.constraints.DecimalMin;
 
 public class OrderCreateRequest {
 
@@ -18,16 +11,17 @@ public class OrderCreateRequest {
     private List<OrderMedicineRequest> medicines;
 
     @NotBlank(message = "Delivery address is required")
-    @Size(max = 255, message = "Delivery address cannot exceed 255 characters")
+    @Size(max = 255)
     private String deliveryAddress;
+
     @NotNull(message = "Delivery latitude is required")
-    @DecimalMin(value = "-90.0")
-    @DecimalMax(value = "90.0")
+    @DecimalMin("-90.0")
+    @DecimalMax("90.0")
     private Double deliveryLatitude;
 
     @NotNull(message = "Delivery longitude is required")
-    @DecimalMin(value = "-180.0")
-    @DecimalMax(value = "180.0")
+    @DecimalMin("-180.0")
+    @DecimalMax("180.0")
     private Double deliveryLongitude;
 
     public List<OrderMedicineRequest> getMedicines() {
@@ -46,6 +40,22 @@ public class OrderCreateRequest {
         this.deliveryAddress = deliveryAddress;
     }
 
+    public Double getDeliveryLatitude() {
+        return deliveryLatitude;
+    }
+
+    public void setDeliveryLatitude(Double deliveryLatitude) {
+        this.deliveryLatitude = deliveryLatitude;
+    }
+
+    public Double getDeliveryLongitude() {
+        return deliveryLongitude;
+    }
+
+    public void setDeliveryLongitude(Double deliveryLongitude) {
+        this.deliveryLongitude = deliveryLongitude;
+    }
+
     public static class OrderMedicineRequest {
 
         @NotNull(message = "Medicine ID is required")
@@ -55,6 +65,8 @@ public class OrderCreateRequest {
         @NotNull(message = "Quantity is required")
         @Positive(message = "Quantity must be positive")
         private Integer quantity;
+
+        private Long prescriptionId;
 
         public Long getMedicineId() {
             return medicineId;
@@ -71,20 +83,13 @@ public class OrderCreateRequest {
         public void setQuantity(Integer quantity) {
             this.quantity = quantity;
         }
-    }
-    public Double getDeliveryLatitude() {
-        return deliveryLatitude;
-    }
 
-    public void setDeliveryLatitude(Double deliveryLatitude) {
-        this.deliveryLatitude = deliveryLatitude;
-    }
+        public Long getPrescriptionId() {
+            return prescriptionId;
+        }
 
-    public Double getDeliveryLongitude() {
-        return deliveryLongitude;
-    }
-
-    public void setDeliveryLongitude(Double deliveryLongitude) {
-        this.deliveryLongitude = deliveryLongitude;
+        public void setPrescriptionId(Long prescriptionId) {
+            this.prescriptionId = prescriptionId;
+        }
     }
 }

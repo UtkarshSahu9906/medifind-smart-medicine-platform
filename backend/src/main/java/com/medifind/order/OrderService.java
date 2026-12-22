@@ -3,6 +3,9 @@ package com.medifind.order;
 import com.medifind.inventory.InventoryRepository;
 import com.medifind.pharmacy.PharmacyRepository;
 import com.medifind.user.UserRepository;
+import com.medifind.prescription.Prescription;
+import com.medifind.prescription.PrescriptionRepository;
+import com.medifind.prescription.PrescriptionStatus;
 import org.springframework.stereotype.Service;
 import com.medifind.user.Role;
 import com.medifind.user.User;
@@ -34,6 +37,7 @@ public class OrderService {
     private final InventoryRepository inventoryRepository;
     private final PharmacyRepository pharmacyRepository;
     private final UserRepository userRepository;
+    private final PrescriptionRepository prescriptionRepository;
 
     public OrderService(
             OrderRepository orderRepository,
@@ -41,7 +45,8 @@ public class OrderService {
             OrderPharmacyItemRepository orderPharmacyItemRepository,
             InventoryRepository inventoryRepository,
             PharmacyRepository pharmacyRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            PrescriptionRepository prescriptionRepository
     ) {
         this.orderRepository = orderRepository;
         this.orderPharmacyRepository = orderPharmacyRepository;
@@ -49,6 +54,7 @@ public class OrderService {
         this.inventoryRepository = inventoryRepository;
         this.pharmacyRepository = pharmacyRepository;
         this.userRepository = userRepository;
+        this.prescriptionRepository = prescriptionRepository;
     }
 
     private User getAuthenticatedCustomer() {
@@ -413,6 +419,21 @@ public class OrderService {
                             .getMedicine()
             );
 
+            if (request.getPrescriptionId() != null) {
+                Prescription prescription = prescriptionRepository
+                        .findByIdAndCustomerIdAndMedicineIdAndStatus(
+                                request.getPrescriptionId(),
+                                order.getCustomer().getId(),
+                                medicineId,
+                                PrescriptionStatus.APPROVED
+                        )
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "Approved prescription is invalid"
+                        ));
+
+                item.setPrescription(prescription);
+            }
+
             item.setQuantity(request.getQuantity());
 
             BigDecimal weightedTotal = allocations.stream()
@@ -582,23 +603,35 @@ public class OrderService {
         List<Inventory> eligibleInventory =
                 lockEligibleInventory(request.getMedicines());
 
-        // Do not allow prescription-required medicines yet.
-        boolean prescriptionRequired = eligibleInventory.stream()
-                .anyMatch(inventory ->
-                        request.getMedicines().stream()
-                                .anyMatch(item ->
-                                        item.getMedicineId().equals(
-                                                inventory.getMedicine().getId()
-                                        )
-                                )
-                                && inventory.getMedicine()
-                                .isPrescriptionRequired()
-                );
+        for (OrderCreateRequest.OrderMedicineRequest item
+                : request.getMedicines()) {
 
-        if (prescriptionRequired) {
-            throw new IllegalArgumentException(
-                    "Prescription verification is not available yet"
-            );
+            boolean requiresPrescription = eligibleInventory.stream()
+                    .anyMatch(inventory ->
+                            inventory.getMedicine().getId()
+                                    .equals(item.getMedicineId())
+                                    && inventory.getMedicine().isPrescriptionRequired()
+                    );
+
+            if (requiresPrescription) {
+                if (item.getPrescriptionId() == null
+                        || !prescriptionRepository
+                        .existsByIdAndCustomerIdAndMedicineIdAndStatus(
+                                item.getPrescriptionId(),
+                                customer.getId(),
+                                item.getMedicineId(),
+                                PrescriptionStatus.APPROVED
+                        )) {
+                    throw new IllegalArgumentException(
+                            "A valid approved prescription is required for medicine ID "
+                                    + item.getMedicineId()
+                    );
+                }
+            } else if (item.getPrescriptionId() != null) {
+                throw new IllegalArgumentException(
+                        "Prescription ID supplied for a medicine that does not require one"
+                );
+            }
         }
 
         Map<Long, Integer> remainingQuantities =

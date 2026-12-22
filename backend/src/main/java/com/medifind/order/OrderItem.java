@@ -1,6 +1,7 @@
 package com.medifind.order;
 
 import com.medifind.medicine.Medicine;
+import com.medifind.prescription.Prescription;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
@@ -15,6 +16,10 @@ public class OrderItem {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "medicine_id", nullable = false)
     private Medicine medicine;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "prescription_id")
+    private Prescription prescription;
 
     @Column(nullable = false)
     private Integer quantity;
@@ -38,6 +43,14 @@ public class OrderItem {
 
     public void setMedicine(Medicine medicine) {
         this.medicine = medicine;
+    }
+
+    public Prescription getPrescription() {
+        return prescription;
+    }
+
+    public void setPrescription(Prescription prescription) {
+        this.prescription = prescription;
     }
 
     public Integer getQuantity() {

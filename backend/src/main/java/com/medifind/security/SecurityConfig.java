@@ -40,6 +40,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/pharmacies").hasRole("PHARMACY_OWNER")
                         .requestMatchers("/api/inventory/**").hasRole("PHARMACY_OWNER")
                         .requestMatchers("/api/orders/**").hasRole("CUSTOMER")
+                        .requestMatchers("/api/prescriptions/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated()
 
                 )
