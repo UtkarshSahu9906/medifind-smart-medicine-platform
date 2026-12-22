@@ -616,6 +616,8 @@ public class OrderService {
         order.setCustomer(customer);
         order.setStatus(OrderStatus.PENDING);
         order.setDeliveryAddress(request.getDeliveryAddress());
+        order.setDeliveryLatitude(request.getDeliveryLatitude());
+        order.setDeliveryLongitude(request.getDeliveryLongitude());
         order.setTotalAmount(totalAmount);
 
         List<OrderItem> orderItems = createOrderItems(

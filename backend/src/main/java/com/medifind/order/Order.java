@@ -35,6 +35,11 @@ public class Order {
 
     @Column(nullable = false, length = 255)
     private String deliveryAddress;
+    @Column
+    private Double deliveryLatitude;
+
+    @Column
+    private Double deliveryLongitude;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -89,6 +94,21 @@ public class Order {
 
     public void setDeliveryAddress(String deliveryAddress) {
         this.deliveryAddress = deliveryAddress;
+    }
+    public Double getDeliveryLatitude() {
+        return deliveryLatitude;
+    }
+
+    public void setDeliveryLatitude(Double deliveryLatitude) {
+        this.deliveryLatitude = deliveryLatitude;
+    }
+
+    public Double getDeliveryLongitude() {
+        return deliveryLongitude;
+    }
+
+    public void setDeliveryLongitude(Double deliveryLongitude) {
+        this.deliveryLongitude = deliveryLongitude;
     }
 
     public LocalDateTime getCreatedAt() {
