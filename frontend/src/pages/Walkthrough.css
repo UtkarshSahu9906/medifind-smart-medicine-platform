@@ -1,0 +1,38 @@
+.walk {color:#182e43;line-height:1.55}
+.walk button {cursor:pointer}
+.walk button:disabled {opacity:.6;cursor:wait}
+.walk .mode {display:inline-flex;background:#e4ebf3;border-radius:10px;padding:4px}
+.mode button {padding:8px 16px;font-weight:600;border-radius:7px}
+.mode button[aria-pressed=true] {background:white;box-shadow:0 1px 4px #20355520}
+.walk .steps {display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 0}
+.steps li,.steps span,.walk button,.controls,.stock {display:flex;align-items:center;gap:9px}
+.steps li {color:#53667c;font-weight:600}
+.steps span {background:#e1e8ef;border-radius:50%;width:28px;height:28px;justify-content:center;flex:none}
+.steps [aria-current] {color:#164fc9}
+.steps [aria-current] span,.walk .primary {background:#185ad6;color:white}
+.walk .flow-grid {display:grid;grid-template-columns:1.15fr 1fr;margin-top:20px;align-items:start;gap:20px}
+.walk section,.trace {border-radius:14px;min-width:0;padding:clamp(16px,3vw,30px)}
+.walk section {background:white;border:1px solid #dde6ee}
+.walk small,.walk label {font-weight:600;font-size:14px;color:#315fa6}
+.walk h2 {font-size:24px;line-height:1.2;font-weight:700;margin:8px 0 16px}
+.walk p {margin:14px 0;color:#47596b}
+.stock {justify-content:space-between;padding:14px 0;border-bottom:1px solid #e0e7ef;flex-wrap:wrap}
+.stock span {font-size:14px}
+.walk .primary {font-weight:600;padding:11px 16px;border-radius:8px;margin-top:20px}
+.walk .primary:hover {background:#1248ac}
+.walk .restart {margin-top:20px;color:#46617d;font-size:14px}
+.walk input,.walk select {border:1px solid #94a8bc;border-radius:8px;padding:10px;min-width:0}
+.walk select {margin-left:12px}
+.controls {margin-top:8px}
+.controls input {flex:1}
+.controls .primary {margin:0}
+.trace {background:#122539;color:#e1ebff;font-size:14px}
+.trace h3 {font:600 13px system-ui;color:#98b1cd;margin-bottom:10px}
+.trace code {color:#89f0ca;overflow-wrap:anywhere}
+.trace h3:not(:first-child) {border-top:1px solid #34495f;margin-top:20px;padding-top:18px}
+.trace pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;margin-top:12px}
+@media(max-width:740px){
+  .walk .steps {grid-template-columns:1fr 1fr;font-size:14px}
+  .walk .flow-grid {grid-template-columns:1fr}
+  .mode button {padding:8px 12px}
+}

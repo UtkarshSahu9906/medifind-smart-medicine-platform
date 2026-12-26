@@ -1,3 +1,4 @@
+import Walkthrough from "./pages/Walkthrough";
 import {
     BrowserRouter,
     Routes,
@@ -6,7 +7,8 @@ import {
     Link,
 } from "react-router-dom";
 
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
+import { AuthProvider } from "./context/AuthContext";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -45,7 +47,12 @@ function Home() {
                         </Link>
                     )}
 
-                    {!user && (
+                    {import.meta.env.VITE_PUBLIC_DEMO === "true" ? (
+                        <>
+                            <a href="/swagger-ui/index.html">Swagger UI</a>
+                            <a href="https://github.com/UtkarshSahu9906/medifind-smart-medicine-platform">GitHub</a>
+                        </>
+                    ) : !user && (
                         <>
                             <Link to="/medicines">Medicines</Link>
                             <Link to="/login">Login</Link>
@@ -70,40 +77,10 @@ function Home() {
                 </div>
             </nav>
 
-            <main className="mx-auto max-w-6xl px-6 py-24 text-center">
-                <p className="mb-4 font-semibold text-blue-600">
-                    SMART MEDICINE FINDER
-                </p>
-
-                <h1 className="text-5xl font-bold leading-tight text-slate-900">
-                    Find Medicines.
-                    <br />
-                    Compare Pharmacies.
-                    <br />
-                    Get Them Delivered.
-                </h1>
-
-                <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-500">
-                    Search medicines across multiple pharmacies and compare availability,
-                    distance and price.
-                </p>
-
-                <Link
-                    to={
-                        user?.role === "PHARMACY_OWNER"
-                            ? "/pharmacy-dashboard"
-                            : user?.role === "ADMIN"
-                                ? "/admin-dashboard"
-                                : "/medicines"
-                    }
-                    className="mt-8 inline-block rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white hover:bg-blue-700"
-                >
-                    {user?.role === "PHARMACY_OWNER"
-                        ? "Open Pharmacy Dashboard"
-                        : user?.role === "ADMIN"
-                            ? "Open Admin Dashboard"
-                            : "Explore Medicines"}
-                </Link>
+            <main className="mx-auto max-w-6xl px-5 py-10">
+                <h1 className="text-3xl font-bold text-slate-900">How a medicine order works</h1>
+                <p className="mt-2 mb-6 text-slate-600">Follow a sample order from pharmacy stock to pickup, or search the connected API.</p>
+                <Walkthrough />
             </main>
         </div>
     );

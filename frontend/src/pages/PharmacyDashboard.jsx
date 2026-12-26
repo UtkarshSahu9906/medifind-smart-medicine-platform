@@ -31,7 +31,19 @@ export default function PharmacyDashboard() {
     };
 
     useEffect(() => {
-        loadInventory();
+        const controller = new AbortController();
+        const { signal } = controller;
+        api.get("/inventory/my", { signal })
+            .then(({ data }) => {
+                if (!signal.aborted) setInventory(data);
+            })
+            .catch(err => {
+                if (!signal.aborted) setError(err.response?.data?.message || "Unable to load inventory.");
+            })
+            .finally(() => {
+                if (!signal.aborted) setLoading(false);
+            });
+        return () => controller.abort();
     }, []);
 
     const handleChange = (e) => {

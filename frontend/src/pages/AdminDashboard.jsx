@@ -38,7 +38,7 @@ export default function AdminDashboard() {
 
     const [remarks, setRemarks] = useState("");
 
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
@@ -63,27 +63,32 @@ export default function AdminDashboard() {
         setPrescriptions(response.data);
     };
 
-    const loadData = async (tab = activeTab) => {
-        setLoading(true);
-        setError("");
-        setSuccess("");
-
-        try {
-            if (tab === "Pharmacies") await loadPharmacies();
-            if (tab === "Medicines") await loadMedicines();
-            if (tab === "Prescriptions") await loadPrescriptions();
-        } catch (err) {
-            setError(getError(err));
-        } finally {
-            setLoading(false);
-        }
-    };
-
     useEffect(() => {
-        loadData(activeTab);
+        const controller = new AbortController();
+        const sources = {
+            Pharmacies: ["/admin/pharmacies/pending", setPharmacies],
+            Medicines: ["/admin/medicines", setMedicines],
+            Prescriptions: ["/admin/prescriptions/pending", setPrescriptions],
+        };
+        if (!sources[activeTab]) return;
+        const [path, update] = sources[activeTab];
+        const { signal } = controller;
+        api.get(path, { signal })
+            .then(({ data }) => {
+                if (!signal.aborted) update(data);
+            })
+            .catch(err => {
+                if (!signal.aborted) setError(getError(err));
+            })
+            .finally(() => {
+                if (!signal.aborted) setLoading(false);
+            });
+        return () => controller.abort();
     }, [activeTab]);
 
     const changeTab = (tab) => {
+        if (tab === activeTab) return;
+        setLoading(tab !== "Orders");
         setActiveTab(tab);
         setError("");
         setSuccess("");

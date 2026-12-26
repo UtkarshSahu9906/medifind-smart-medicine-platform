@@ -1,7 +1,7 @@
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
+import { AuthContext } from "./useAuth";
 import api from "../services/api";
 
-const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -30,9 +30,13 @@ export function AuthProvider({ children }) {
   };
   const logout = async () => {
     try {
-      await api.post("/auth/logout");
+      const refreshToken = localStorage.getItem("refreshToken");
+      if (refreshToken) await api.post("/auth/logout", { refreshToken });
+    } catch {
+      // A failed revocation must still clear this browser session.
     } finally {
       localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
       localStorage.removeItem("user");
       setUser(null);
     }
@@ -43,8 +47,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }

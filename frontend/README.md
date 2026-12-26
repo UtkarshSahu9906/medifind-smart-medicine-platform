@@ -1,16 +1,27 @@
-# React + Vite
+# MediFind frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Use Node 22.12+ and run these commands inside frontend:
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Open http://localhost:5173. The sample order works without Spring Boot or an account.
 
-## React Compiler
+1. Choose quantity and select 12. Lakeview fills 10 units and Green Cross fills 2. Compare the request with the sample response.
+2. Create the sample order. Confirm it, start processing and mark it ready for pickup.
+3. Assign the nearest available agent for the Lakeview pickup. Start over to reset the example.
+4. Switch to Live search to query the connected server. An empty list means the search succeeded with no matches.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The sample tab runs in memory and writes nothing to the server. The live tab, medicines page and account dashboards use the configured API. The Vite development server forwards /api to http://localhost:8080 by default. For the public search demo run:
 
-## Expanding the ESLint configuration
+```sh
+API_TARGET=https://34-100-140-188.sslip.io npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The public demo only exposes medicine search. Use a local backend for account and dashboard workflows. For a production build, serve /api on the same origin or set VITE_API_URL to a CORS-enabled API base including /api. Configure SPA fallback to index.html for frontend routes.
+
+Run npm run lint and npm run build before deployment.
+
+The [public portfolio demo](https://34-100-140-188.sslip.io/) uses `VITE_PUBLIC_DEMO=true npm run build`. This replaces guest account links with Swagger UI and GitHub. Serve the build at / alongside the existing search and Swagger routes.

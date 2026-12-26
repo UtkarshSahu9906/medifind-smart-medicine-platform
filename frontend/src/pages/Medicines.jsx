@@ -135,7 +135,7 @@ export default function Medicines() {
       const response = await api.post("/orders", payload);
 
       setSuccess(
-          `Demo order created successfully! Order ID: ${response.data.id ?? response.data.orderId ?? "Created"}`
+          `Order created successfully! Order ID: ${response.data.id ?? response.data.orderId ?? "Created"}`
       );
       setCart([]);
       setDeliveryAddress("");
